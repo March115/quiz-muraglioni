@@ -1,0 +1,19 @@
+QUIZ MURAGLIONI DEL TEVERE
+
+AVVIO
+  1. Installa Node.js (versione 18 o successiva).
+  2. In questa cartella: ./avvia.sh   (oppure: npm install && npm start)
+  3. Schermata da proiettare: http://localhost:3000/host
+  4. Telefoni: il QR code nella schermata host punta all'indirizzo del server.
+
+PROVA IN CASA (stessa rete wifi): apri l'host con l'indirizzo IP del computer,
+es. http://192.168.1.20:3000/host, così il QR code contiene un indirizzo raggiungibile dai telefoni.
+
+PUBBLICO CON QR CODE: serve un indirizzo internet. Opzioni: pubblicare questa cartella su un
+servizio che esegue Node.js (es. Render, Railway, Fly.io) oppure usare un tunnel (es. cloudflared)
+verso il computer. Variabili opzionali: PUBLIC_URL (indirizzo pubblico per il QR),
+HOST_KEY (se impostata, la schermata host si apre solo con /host?key=VALORE), PORT.
+
+CONTENUTI: contenuti/contenuti.json (domande, risposte, tempi, soglia, scritte e immagini finali).
+Dopo ogni modifica riavvia il server. Le immagini sono in public/assets.
+GRAFICA: public/style.css.  LOGICA: server.js (stato e punteggi), public/host.js, public/play.js.

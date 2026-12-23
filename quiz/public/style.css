@@ -1,0 +1,60 @@
+/* Identità grafica: carta antica, ritagli strappati. I bordi irregolari li disegna common.js */
+:root{--av:#f3ead6;--oc:#d69e4a;--si:#9b3d23;--pe:#38535e;--ar:#4b5560;--ink:#2b1d14;--card:#c9ad80;
+--nz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Newsreader,Georgia,serif;font-weight:500;color:var(--ink);background:var(--ink)}
+h1,.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400}
+.carta{display:block;background:var(--card);padding:7px;border:0;font:inherit;color:inherit}
+.carta>.in{display:block;height:100%;background:var(--av) var(--nz);padding:18px 26px}
+.t0>.in{background-color:var(--av)}.t1>.in{background-color:var(--oc)}
+.t2>.in{background-color:var(--si);color:var(--av)}.t3>.in{background-color:var(--pe);color:var(--av)}
+.tile>.in{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Alfa Slab One',serif;padding:8px}
+.scura>.in{background-color:var(--pe);color:var(--av)}
+button{cursor:pointer}button:disabled{cursor:default}
+/* ---- Schermata host 1920x1080 ---- */
+body.host{overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:url(assets/sfondo-host.jpg) center/cover}
+#stage>*{transition:opacity .45s,transform .45s}#stage.out>*{opacity:0;transform:translateY(18px)}
+.top,.quest,.opts,.lobby,.final{position:absolute;left:120px;right:120px}
+.top{top:30px;height:140px}.top>*{position:absolute}
+.lab{left:0;top:25px;width:330px;height:90px}.lab>.in,.cnt>.in{font-size:32px;font-weight:700;padding:16px 24px;white-space:nowrap}
+.cnt{left:360px;top:25px;width:560px;height:90px}
+.prog{left:960px;top:40px;display:flex;gap:10px}.seg{width:46px;height:46px;background:var(--av);border:6px solid var(--card)}
+.seg.done{background:var(--si)}.seg.cur{background:var(--oc)}
+.ring{right:0;top:0;width:140px;height:140px}.ring .bg{fill:var(--av);stroke:var(--card);stroke-width:8}
+.ring #arc{fill:none;stroke:var(--si);stroke-width:8;stroke-dasharray:326.7;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:60px 60px}
+.ring text{font:400 46px 'Alfa Slab One',serif;fill:var(--ink)}
+.quest{top:190px;height:270px}.quest>.in{display:flex;align-items:center;font-size:54px;line-height:1.12;font-weight:700;padding:20px 48px}
+.opts{top:490px;display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}
+.opt{display:flex;gap:20px;height:250px;transition:opacity .4s}.opt.dim{opacity:.3}.opt.ok .ot>.in{background-color:#ecd08b}
+.opt .tile{width:250px;flex:none}.tile .L{font-size:130px;line-height:1}.ot{flex:1}
+.ot>.in{display:flex;align-items:center;font-size:35px;line-height:1.15;padding:12px 28px}
+.lobby{top:110px;bottom:110px;display:grid;grid-template-columns:1fr 560px;grid-template-rows:1fr 130px;gap:40px}
+.tit>.in{display:flex;flex-direction:column;justify-content:center;padding:40px 60px}
+.tit h1{font-size:78px;line-height:1.05;margin-top:20px}.tit p{font-size:36px;font-style:italic}
+.qrc>.in{text-align:center;font-size:30px;font-weight:700;padding:30px}.qrc img{width:100%;display:block}
+.bottom{grid-column:1/-1;display:flex;align-items:center;gap:30px}
+.lc{height:100%;width:360px;flex:none}.lc>.in{font-size:34px;font-weight:700;display:flex;align-items:center}
+#nk{flex:1;display:flex;flex-wrap:wrap;gap:8px 14px;max-height:120px;overflow:hidden;font-size:28px;font-weight:700;color:var(--av)}
+#nk span{background:var(--ar);padding:2px 14px}
+.btn{height:100%;width:420px;flex:none}.btn>.in{display:flex;align-items:center;justify-content:center;font:400 40px 'Alfa Slab One',serif;background-color:var(--si);color:var(--av)}
+.btn:disabled{opacity:.45}
+.final{top:200px;bottom:200px}.final>.in{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:34px}
+.final h1{font-size:96px}.final p{font-size:48px;font-weight:700}.final .btn{height:110px;margin-top:10px}
+/* ---- Telefono 9:16 ---- */
+body.play{background:url(assets/sfondo-telefono.jpg) center/cover fixed;min-height:100dvh;touch-action:manipulation}
+#app{max-width:480px;min-height:100dvh;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px;transition:opacity .35s}
+#app.out{opacity:0}
+.play h1{font-size:30px;line-height:1.1}.play p{font-size:19px;line-height:1.3;margin-top:10px}
+.play .sub{font-size:17px;font-style:italic;margin:0 0 8px}
+.play input{width:100%;font:700 22px Newsreader,serif;padding:12px 14px;border:3px solid var(--card);background:var(--av);color:var(--ink);margin-top:16px;border-radius:0}
+.play .btn{width:100%;height:76px;margin-top:14px}.play .btn>.in{font-size:26px;padding:0}
+.hd{display:flex;justify-content:space-between;font-weight:700;font-size:20px}.bar{height:14px;background:var(--av);border:3px solid var(--card);margin-top:8px}.bar i{display:block;height:100%;background:var(--si);width:100%}
+.play .qt>.in{font-size:20px;line-height:1.22;font-weight:700;padding:14px 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .tile{aspect-ratio:1;transition:opacity .3s}.grid .L{font-size:76px;line-height:1}
+.tx{display:none;font:500 13px/1.2 Newsreader,serif;margin-top:6px}body.wt .tx{display:block}body.wt .grid .L{font-size:48px}
+.tile.dim{opacity:.3}.tile.ok>.in{background-color:#ecd08b;color:var(--ink)}.tile.sel{opacity:1}
+.cap{text-align:center;font-weight:700;font-size:20px;color:var(--ink);min-height:28px}
+.banner{margin-top:auto;margin-bottom:7vh}.banner h1{text-align:center;font-size:34px}.banner p{text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

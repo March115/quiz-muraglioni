@@ -1,0 +1,35 @@
+{
+  "titolo": "Il Tevere: storia, ingegneria e trasformazione urbana",
+  "sottotitolo": "I muraglioni del Tevere",
+  "soglia": 4,
+  "tempi": { "secondiDomanda": 30, "secondiEsito": 4, "chiudiSeTuttiHannoRisposto": false },
+  "mostraEsitoSulTelefono": true,
+  "testoAlternativeSuTelefono": false,
+  "finali": {
+    "vittoria": { "immagine": "assets/vittoria.jpg", "scritta": "HAI SALVATO LA CITTÀ!" },
+    "sconfitta": { "immagine": "assets/sconfitta.jpg", "scritta": "LE ACQUE HANNO TRAVOLTO LA CITTÀ!" }
+  },
+  "domande": [
+    { "testo": "Quale evento spinse definitivamente le autorità italiane a progettare un sistema di protezione dalle piene del Tevere a Roma?",
+      "opzioni": ["L'alluvione del 1598, durante il pontificato di Clemente VIII.", "La grande alluvione del dicembre 1870.", "L'inondazione del 1848, durante il pontificato di Pio IX.", "La piena del 1900, durante il regno di Umberto I."],
+      "corretta": 1, "spiegazione": "" },
+    { "testo": "A quale ingegnere è principalmente associato il progetto di sistemazione idraulica del Tevere a Roma?",
+      "opzioni": ["Gustavo Giovannoni.", "Luigi Vanvitelli.", "Raffaele Canevari.", "Giuseppe Garibaldi."],
+      "corretta": 2, "spiegazione": "" },
+    { "testo": "Qual era una delle principali funzioni dei collettori fognari costruiti parallelamente ai muraglioni?",
+      "opzioni": ["Convogliare le acque reflue della città, evitando che venissero scaricate direttamente nel fiume.", "Alimentare il Tevere durante i periodi di siccità.", "Regolare la profondità del letto fluviale.", "Trasportare acqua potabile verso i quartieri centrali."],
+      "corretta": 0, "spiegazione": "" },
+    { "testo": "Quale caratteristica tecnica era prevista nel progetto di sistemazione del Tevere elaborato da Canevari?",
+      "opzioni": ["La deviazione completa del fiume fuori dal centro urbano.", "La realizzazione di un alveo regolarizzato, largo circa 100 metri.", "La costruzione di una diga nel centro storico.", "La copertura del fiume attraverso una struttura in cemento armato."],
+      "corretta": 1, "spiegazione": "" },
+    { "testo": "Quale conseguenza ebbe la costruzione dei muraglioni sul rapporto tra Roma e il suo fiume?",
+      "opzioni": ["Favorì la diffusione delle attività portuali lungo le rive.", "Ripristinò gli antichi collegamenti tra le abitazioni e il fiume.", "Separò fisicamente il Tevere dal tessuto urbano, modificando profondamente il paesaggio fluviale.", "Trasformò il Tevere in un canale navigabile commerciale."],
+      "corretta": 2, "spiegazione": "" },
+    { "testo": "Quale tecnica costruttiva fu utilizzata in alcuni tratti per realizzare le fondazioni dei muraglioni in condizioni di terreno difficili?",
+      "opzioni": ["Fondazioni superficiali in legno.", "Cassoni di fondazione.", "Platee galleggianti.", "Strutture sospese in ferro."],
+      "corretta": 1, "spiegazione": "" },
+    { "testo": "Quale fu il principale obiettivo idraulico della costruzione dei muraglioni?",
+      "opzioni": ["Eliminare completamente ogni possibilità di esondazione del Tevere.", "Aumentare la velocità del fiume per favorire la navigazione.", "Contenere le acque delle piene all'interno di un alveo delimitato, riducendo il rischio di allagamenti urbani.", "Deviare le acque del Tevere verso il mare attraverso nuovi canali."],
+      "corretta": 2, "spiegazione": "" }
+  ]
+}
