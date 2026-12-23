@@ -16,7 +16,7 @@ function html(id){
   <div class="carta qt"><div class="in" id="qt"></div></div><div class="grid">`+
   [0,1,2,3].map(k=>`<button class="carta tile t${k}" data-k="${k}"><span class="in"><span class="L">${L[k]}</span><span class="tx"></span></span></button>`).join('')+`</div><div class="cap" id="cap"></div>`}
 function bind(id){if(id==='join'){const i=$('#ni');i.value=nick;const go=()=>{const v=i.value.trim();if(!v)return i.focus();nick=v;sessionStorage.setItem('nk',v);send({t:'join',token:tok,nick:v})};
-  $('#en').onclick=go;i.onkeydown=e=>e.key==='Enter'&&go()}
+$('#en').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
  if(id==='q')document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(S.phase!=='q'||S.mine!=null)return;S.mine=k;send({t:'ans',i:S.i,k});live()})}
 function draw(){const ph=S.phase;
  if(ph==='lobby')return view('wait',()=>{$('#nk').textContent=S.nick;$('#pc').textContent=S.total+(S.total===1?' partecipante in attesa':' partecipanti in attesa')});
