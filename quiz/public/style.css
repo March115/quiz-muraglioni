@@ -82,7 +82,7 @@ body.play .acqua{position:fixed;z-index:0;opacity:.5}.acqua.alza{animation:alza 
 .banner{position:relative;z-index:1;animation:sale .9s cubic-bezier(.2,.9,.3,1.2) backwards}
 .grid .tile{animation:sale .45s backwards;transition:opacity .3s,transform .1s}.grid .tile:nth-child(2){animation-delay:.08s}.grid .tile:nth-child(3){animation-delay:.16s}.grid .tile:nth-child(4){animation-delay:.24s}
 .grid .tile:active:not(:disabled){transform:scale(.94)}
-#sc{display:inline-block}.bar.crit{animation:batte .6s ease-in-out infinite}.bar.crit i{background:#c0391b}
+#sc{display:inline-block}.bar.crit i{background:#c0391b}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
 
 /* ---- Carattere dei titoli ----
@@ -101,3 +101,12 @@ body.play .acqua{position:fixed;z-index:0;opacity:.5}.acqua.alza{animation:alza 
 .hd{font-size:27px;font-weight:400}.cap{font-size:27px;font-weight:400}.play .btn>.in{font-size:36px}
 .banner h1{font-family:Titoli,Georgia,serif;font-weight:400;font-size:46px;text-transform:lowercase;line-height:1.05}
 .banner h1::first-letter{text-transform:uppercase}.banner p{font-size:26px}
+
+/* ---- Correzioni dopo la prova ---- */
+.tit h1,.tit p,.lab>.in,.cnt>.in,.lc>.in,#nk,.btn>.in,.qrc>.in,.final h1,.final p,.play h1,.play p,.play .sub,.hd,.cap,.banner h1,.banner p{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.lab{width:450px}.cnt{left:480px;width:620px}.prog{left:1130px}
+.lab>.in,.cnt>.in{font-size:38px;white-space:nowrap}
+.hd{align-items:center}.hd #sc{font-family:'Alfa Slab One',Georgia,serif;font-size:28px;font-variant-numeric:normal;font-feature-settings:normal}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+.mid .grid{width:min(100%,calc(100vh - 220px));width:min(100%,calc(100dvh - 220px))}
+.cap{min-height:2.4em;line-height:1.15}
