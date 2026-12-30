@@ -30,7 +30,7 @@ function live(){if(shown[0]!=='q'||!S||!S.q)return;
   if(k===S.mine&&!b.classList.contains('sel'))anim(b,'timbro');
   b.classList.toggle('sel',k===S.mine);b.classList.toggle('ok',r&&k===S.corretta);b.classList.toggle('dim',S.mine!=null&&k!==S.mine&&!(r&&k===S.corretta))});
  const c=$('#cap');if(!c)return;
- c.textContent=r?(S.mine==null?'Tempo scaduto':C.esito?(S.mine===S.corretta?'Risposta esatta':'Risposta sbagliata'):'Risposta registrata'):S.mine!=null?`Risposta registrata: ${L[S.mine]}`:'Seleziona la risposta corretta';
+ c.textContent=r?(S.mine==null?'Tempo scaduto':C.esito?(S.mine===S.corretta?'Risposta esatta':'Risposta sbagliata'):'Risposta registrata'):S.mine!=null?`Risposta registrata: ${L[S.mine]}`:'Seleziona la tua risposta';
  if(r&&lastRev!==S.i){lastRev=S.i;anim(c,'timbro');if(C.esito&&S.mine!=null)S.mine===S.corretta?Snd.ok():Snd.no()}}
 (function loop(){if(S&&S.phase==='q'&&$('#br')){const t=Math.max(0,(S.endsAt-Date.now()-off)/1000),sc=Math.ceil(t);$('#br').style.width=(100*t/S.dur)+'%';$('.bar').classList.toggle('crit',t<=5);
  if(sc!==lastSec){lastSec=sc;$('#sc').textContent=sc;anim($('#sc'),'pop');if(sc>0&&sc<=3&&S.mine==null&&navigator.vibrate)navigator.vibrate(30)}}
