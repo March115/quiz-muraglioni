@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws'), QR = require('qrcode');
 const PORT = process.env.PORT || 3000, HOST_KEY = process.env.HOST_KEY || '';
 const ROOT = path.join(__dirname, 'public'), CFG = process.env.CONTENUTI || path.join(__dirname, 'contenuti', 'contenuti.json');
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf' };
 let C, S;
 function reset() { C = JSON.parse(fs.readFileSync(CFG, 'utf8')); clearTimeout(S && S.timer); S = { phase: 'lobby', i: -1, endsAt: 0, timer: null, players: new Map() }; }
 reset();
@@ -60,7 +60,7 @@ function next() {
 function close() { clearTimeout(S.timer); S.phase = 'reveal'; S.endsAt = Date.now() + C.tempi.secondiEsito * 1000; push(); S.timer = setTimeout(next, C.tempi.secondiEsito * 1000); }
 
 wss.on('connection', ws => {
-  send(ws, { t: 'cfg', titolo: C.titolo, sottotitolo: C.sottotitolo, n: N(), finali: C.finali, esito: C.mostraEsitoSulTelefono, soglia: C.soglia, testoTel: !!C.testoAlternativeSuTelefono });
+  send(ws, { t: 'cfg', titolo: C.titolo, sottotitolo: C.sottotitolo, n: N(), finali: C.finali, esito: C.mostraEsitoSulTelefono, soglia: C.soglia, testoTel: !!C.testoAlternativeSuTelefono, suoni: C.suoni !== false });
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (m.t === 'host') { if (HOST_KEY && m.key !== HOST_KEY) return send(ws, { t: 'denied' }); ws.role = 'host'; return send(ws, snap('host')); }
