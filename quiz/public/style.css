@@ -57,4 +57,47 @@ body.play{background:url(assets/sfondo-telefono.jpg) center/cover fixed;min-heig
 .tile.dim{opacity:.3}.tile.ok>.in{background-color:#ecd08b;color:var(--ink)}.tile.sel{opacity:1}
 .cap{text-align:center;font-weight:700;font-size:20px;color:var(--ink);min-height:28px}
 .banner{margin-top:auto;margin-bottom:7vh}.banner h1{text-align:center;font-size:34px}.banner p{text-align:center}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* ---- Animazioni (per cambiarle: durate e distanze nei @keyframes) ---- */
+@keyframes entra{from{opacity:0;transform:translateY(-40px) rotate(-1.5deg)}}
+@keyframes sale{from{opacity:0;transform:translateY(50px) scale(.94)}}
+@keyframes pop{40%{transform:scale(1.35)}}
+@keyframes batte{50%{transform:scale(1.1)}}
+@keyframes timbro{30%{transform:scale(1.07) rotate(-1.2deg)}}
+@keyframes entrata{from{opacity:0;transform:scale(.3)}}
+@keyframes ondeggia{to{transform:translateX(-50%)}}
+@keyframes alza{to{height:24vh}}
+.pop,.bump{animation:pop .4s}.timbro{animation:timbro .55s}
+.bump{display:inline-block}.nuovo{animation:entrata .5s}
+.top{animation:entra .6s backwards}.quest{animation:entra .7s .1s backwards}
+.opt{animation:sale .5s backwards}.opt:nth-child(1){animation-delay:.3s}.opt:nth-child(2){animation-delay:.42s}.opt:nth-child(3){animation-delay:.54s}.opt:nth-child(4){animation-delay:.66s}
+.lobby>*{animation:sale .7s backwards}.lobby>*:nth-child(2){animation-delay:.15s}.lobby>*:nth-child(3){animation-delay:.3s}
+.final{animation:sale .8s backwards}
+.ring{transform-origin:center}.ring #arc{transition:stroke .4s}.ring.warn #arc{stroke:var(--oc)}.ring.crit #arc{stroke:#c0391b}.ring.crit{animation:batte .5s ease-in-out infinite}
+#sec{transform-box:fill-box;transform-origin:center}
+.acqua{position:absolute;left:0;right:0;bottom:0;height:0;overflow:hidden;pointer-events:none;opacity:.55}
+.acqua svg{display:block;width:200%;height:60px;fill:var(--pe);animation:ondeggia 7s linear infinite}.acqua .mare{height:2000px;background:var(--pe)}
+body.play .acqua{position:fixed;z-index:0;opacity:.5}.acqua.alza{animation:alza 7s ease-out forwards}
+.banner{position:relative;z-index:1;animation:sale .9s cubic-bezier(.2,.9,.3,1.2) backwards}
+.grid .tile{animation:sale .45s backwards;transition:opacity .3s,transform .1s}.grid .tile:nth-child(2){animation-delay:.08s}.grid .tile:nth-child(3){animation-delay:.16s}.grid .tile:nth-child(4){animation-delay:.24s}
+.grid .tile:active:not(:disabled){transform:scale(.94)}
+#sc{display:inline-block}.bar.crit{animation:batte .6s ease-in-out infinite}.bar.crit i{background:#c0391b}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+
+/* ---- Carattere dei titoli ----
+   Usato per titoli, etichette, pulsanti e scritte finali. Domande e risposte restano in un carattere molto leggibile.
+   Per usare il carattere esatto: carica in public/assets un file chiamato titoli.ttf (oppure titoli.otf o titoli.woff2).
+   Se non c'è, viene usato il carattere di riserva font-base.woff2. */
+@font-face{font-family:Titoli;font-style:normal;font-weight:400;font-display:swap;
+ src:url(assets/titoli.otf) format('opentype'),url(assets/titoli.ttf) format('truetype'),url(assets/titoli.woff2) format('woff2'),url(assets/font-base.woff2) format('woff2')}
+.tit h1,.tit p,.lab>.in,.cnt>.in,.lc>.in,#nk,.btn>.in,.qrc>.in,.final h1,.final p,
+.play h1,.play p,.play .sub,.hd,.cap{font-family:Titoli,Georgia,serif;font-style:normal;font-weight:400;letter-spacing:0}
+.tit h1{font-size:92px;line-height:1.02}.tit p{font-size:46px;font-style:normal}
+.lab>.in,.cnt>.in{font-size:40px;font-weight:400;padding:12px 24px}.lc{width:460px}.lc>.in{font-size:38px;font-weight:400}
+#nk{font-size:36px;font-weight:400}.qrc>.in{font-size:38px;font-weight:400}
+.btn>.in{font-size:54px}.final h1{font-size:112px}.final p{font-size:58px;font-weight:400}
+.play h1{font-size:38px;line-height:1.05}.play p{font-size:24px}.play .sub{font-size:23px;font-style:normal}
+.hd{font-size:27px;font-weight:400}.cap{font-size:27px;font-weight:400}.play .btn>.in{font-size:36px}
+.banner h1{font-family:Titoli,Georgia,serif;font-weight:400;font-size:46px;text-transform:lowercase;line-height:1.05}
+.banner h1::first-letter{text-transform:uppercase}.banner p{font-size:26px}
